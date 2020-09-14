@@ -20,12 +20,12 @@ VLAN Config: in global config mode, enter 'vlan *vlan-id*'
 
 ### Setting access and trunk ports on switch
 
-interface *interfacename*/2
-(config-if)#switchport trunk encapsulation dot1q
-(config-if)#switchport mode trunk
+`interface *interfacename*/2`\
+`(config-if)#switchport trunk encapsulation dot1q`\
+`(config-if)#switchport mode trunk`
 
 ### Configure interfaces in "ranges":
 
-interface range FastEthernet 0/x-y
+`interface range FastEthernet 0/x-y`\
 
-switchport access vlan *vlan-id*
+`switchport access vlan *vlan-id*`
