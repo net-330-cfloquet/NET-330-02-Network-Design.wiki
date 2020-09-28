@@ -11,7 +11,7 @@
 ## Assigning ip helper addresses
 - DHCP relay is a valuable asset for anyone working with several different subnets/routers within their infrastructure. It allows for one central DHCP server to still be the one to assign and lease IP addresses despite having many different broadcast domains on your network. Assigning ip-helper addresses is done by:\
 `(config) interface vlan *insert vlan number*`\
-`(config-if) ip-helper *insert ip of DHCP server*`
+`(config-if) ip-helper address *insert ip of DHCP server*`
 
 ## Any issues you encountered
  - I had some issues getting the workstations to actually request and obtain IP leases, but the use of ipconfig /release and /renew solved those problems quickly. 
