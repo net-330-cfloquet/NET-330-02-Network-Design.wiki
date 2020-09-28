@@ -16,3 +16,7 @@
 ## Any issues you encountered
  - I had some issues getting the workstations to actually request and obtain IP leases, but the use of ipconfig /release and /renew solved those problems quickly. 
  - My main issue was getting clients to be able to ping different subnets and VLANS
+ - I was able to resolve this issue by typing the following commands on the central router:\
+`Switch> enable`\
+`Switch# config terminal`\
+`Switch(config) ip routing`
