@@ -15,3 +15,4 @@
 
 ## Any issues you encountered
  - I had some issues getting the workstations to actually request and obtain IP leases, but the use of ipconfig /release and /renew solved those problems quickly. 
+ - My main issue was getting clients to be able to ping different subnets and VLANS
