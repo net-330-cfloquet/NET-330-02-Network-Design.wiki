@@ -29,3 +29,12 @@ VLAN Config: in global config mode, enter 'vlan *vlan-id*'
 `interface range FastEthernet 0/x-y`\
 
 `switchport access vlan *vlan-id*`
+
+### Assign VLAN interfaces specific IP addresses
+Switch1(config)#int vlan *insert vlan number*
+Switch1(config-if)# ip address *insert interface ip address* *insert subnet mask*
+Switch1(config-if)# no shutdown
+Switch1(config-if)# exit
+Switch1(config)# exit
+Switch1# show int vlan *insert vlan number*
+This should return as vlan1 is up, and once you have a device joined to your VLAN line protocol is up.
