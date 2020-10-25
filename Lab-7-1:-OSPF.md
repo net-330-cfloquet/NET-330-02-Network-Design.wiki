@@ -26,6 +26,6 @@
 `Router3(config-router)#network 3.0.0.0 0.0.0.255 area 0`\
 `Router3(config-router)#network 4.0.0.0 0.0.0.255 area 0`
 
-## Verification:
+## Verification:\
 * Lets verify our OSPF pools are being shared with the right neighbors by entering the following:
 `Switch# sh ip ospf neighbor`
