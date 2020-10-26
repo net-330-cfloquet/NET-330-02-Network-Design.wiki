@@ -16,3 +16,6 @@
 * Now we need to advertise the networks that are connected to this AS. Do this each for each network!\
 `Router(config-router)# network *X.X.X.0* mask *insert_subnet_mask*`
 
+### Verifying BGP Configuration & Connection:
+* The following command will return valuable information about your BGP peers as well as the status of those connections, if nothing shows up it means that something is improperly configured!\
+`Router# sh ip bgp`
