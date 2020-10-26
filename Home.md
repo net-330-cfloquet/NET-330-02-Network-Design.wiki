@@ -9,3 +9,5 @@ Welcome to the NET-330-02-Network-Design wiki!
 [Lab 5-2 Port Address Translation Config](https://github.com/net-330-cfloquet/NET-330-02-Network-Design/wiki/Lab-5-2-PAT)
 
 [Lab 7-1: OSPF Config (3 Routers)](https://github.com/net-330-cfloquet/NET-330-02-Network-Design/wiki/Lab-7-1:-OSPF)
+
+[Lab 8-2 Build a Network w/ BGP](https://github.com/net-330-cfloquet/NET-330-02-Network-Design/wiki/Lab-8-2:-Default-Routes,-BGP)
