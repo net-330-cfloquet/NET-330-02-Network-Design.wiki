@@ -10,8 +10,8 @@
 `Router(config-router)# redistribute ospf *instance number*`
 
 ### Configuring BGP:
-* Similarly to OSPF, we need to first define the 'instance' for the router, which in most cases will be the AS #. 
-`Router(config)# router bgp *AS_Number_for_Router*`\
+* Similarly to OSPF, we need to first define the 'instance' for the router, which in most cases will be the AS #. \
+`Router(config)# router bgp *AS_Number_for_Router*` \
 `Router(config-router)# neighbor *ip_of_target router* remote-as *AS-number_of_target*`
 * Now we need to advertise the networks that are connected to this AS. Do this each for each network!\
 `Router(config-router)# network *X.X.X.0* mask *insert_subnet_mask*`
