@@ -5,7 +5,7 @@
 `Router(config)#router ospf 1`\
 `Router(config-router)# default-information originate always`\
 `Router(config-router)# exit`\
-* Now lets go into the BGP config and advertise any & all of the routes within the local OSPF table. 
+* Now lets go into the BGP config and advertise any & all of the routes within the local OSPF table.\ 
 `Router(config)# router bgp *AS_Number_for_Router*`\
 `Router(config-router)# redistribute ospf *instance number*`
 
