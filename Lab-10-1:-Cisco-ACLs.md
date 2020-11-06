@@ -11,9 +11,9 @@
 `Router# show ip access-list`
 
 ##  Configuring Extended Cisco ACL:
-Router> enable
-Router# configure terminal
-Router1(config)# access-list 101 remark This ACL is to control the outbound router traffic.
-Router1(config)# access-list 101 permit tcp 192.168.8.0 0.0.0.255 any eq 80
-Router1(config)# access-list 101 permit tcp 192.168.8.0 0.0.0.255 any eq 443
-Router1(config)# end
+`Router> enable`\
+`Router# configure terminal`\
+`Router1(config)# access-list *insert number higher than 100* remark *description of ACL*`\
+`Router1(config)# access-list *insert number higher than 100* *permit/deny* *tcp/udp/icmp* *network address* *wildcard mask* any *eq 80*`\
+`Router1(config)# access-list *insert number higher than 100* *permit/deny* *tcp/udp/icmp* *network address* *wildcard mask* any *eq 443*`\
+`Router1(config)# exit`\
