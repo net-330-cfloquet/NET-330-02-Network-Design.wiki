@@ -10,11 +10,12 @@
 * Check the config of your recently created ACL by exiting out to R# and issuing the following:\
 `Router# show ip access-list`
 
-##  Configuring Extended Cisco ACL:
+##  Configuring Extended Cisco ACL (blocking WAN IP from LAN hosts):
 `Router> enable`\
 `Router# configure terminal`\
-`Router(config)# access-list *insert number higher than 100* remark *description of ACL*`\
-`Router(config)# access-list *insert number higher than 100* *permit/deny* *tcp/udp/icmp* *network address* *wildcard mask* any *eq 80*`\
-`Router(config)# access-list *insert number higher than 100* *permit/deny* *tcp/udp/icmp* *source network address* *source wildcard mask* *destination network address* *destination subnet mask*`\
-`Router(config)# interface *insert desired interface*`\
-`Router(config)# ip access-group *insert predefined # ID of ACL* in`
+`Router(config)# ip access-list extended *name of ACL*`\
+`Router(config-ext-nacl)# deny ip *source network add.* *source wildcard mask* host *target IP of host*`\
+`Router(config-ext-nacl)# permit any any`\
+`Router(config-ext-nacl)# exit`\
+`Router(config)# interface *insert outbound interface*`\
+`Router(config)# ip access-group *name of ACL* out`
