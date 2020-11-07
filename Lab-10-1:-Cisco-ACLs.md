@@ -19,3 +19,17 @@
 `Router(config-ext-nacl)# exit`\
 `Router(config)# interface *insert outbound interface*`\
 `Router(config)# ip access-group *name of ACL* out`
+
+## Configure Extended Cisco ACL (Allow specific port to target IP address)
+* First we need to create an extended access list to establish traffic controls. 
+`Router(config)#ip access-list extended *name of ACL*`\
+* We are first going to allow WWW traffic to our server, and block everything else\
+`Router(config-ext-nacl)#permit tcp any host 192.168.20.201 eq www`\
+`Router(config-ext-nacl)#deny ip any host 192.168.20.201 `
+* Permit Regular Access to other hosts on the network\
+`Router(config-ext-nacl)#permit ip any host `\
+`Router(config-ext-nacl)#exit`\
+*Now we need to assign this ACL to the appropriate interface\
+`Router(config)#interface *outbound interface name*`
+`Router(config-if)#ip access-group *name of ACL* out`
+`Router(config-if)#exit`
