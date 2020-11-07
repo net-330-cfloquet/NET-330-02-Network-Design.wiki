@@ -26,10 +26,22 @@
 * We are first going to allow WWW traffic to our server, and block everything else\
 `Router(config-ext-nacl)#permit tcp any host 192.168.20.201 eq www`\
 `Router(config-ext-nacl)#deny ip any host 192.168.20.201 `
-* Permit Regular Access to other hosts on the network\
+* Permit Regular Access to other hosts on the network: \
 `Router(config-ext-nacl)#permit ip any host `\
 `Router(config-ext-nacl)#exit`\
-*Now we need to assign this ACL to the appropriate interface\
-`Router(config)#interface *outbound interface name*`
-`Router(config-if)#ip access-group *name of ACL* out`
+* Now we need to assign this ACL to the appropriate interface: \
+`Router(config)#interface *outbound interface name*`\
+`Router(config-if)#ip access-group *name of ACL* out`\
 `Router(config-if)#exit`
+
+## Removing/Deleting Existing ACLs
+* Cisco can be very tricky with the order of commands entered into ACLs, so here's how to start fresh:
+* First we need to remove the ACL from any interface that it has been attached to. 
+`Router(config)#interface *target interface name*`\
+`Router(config-if)#no ip access-group *name of ACL you want to remove* *in/out*`\
+`Router(config-if)#exit`
+* Now that we are back to global configuration mode we can simply remove the ACL:
+`Router(config)#no ip access-list extended *name of ACL to remove*`\
+
+## Troubleshooting and Roadbumps:
+ - The only real trouble I had was actually finding the right order of things, and researching the correct syntax and order that would allow me to do what I wanted to. 
