@@ -1,22 +1,31 @@
 ##  Configuring Standard Cisco ACL:
+* First we need to get to global configuration\
 `Router> enable`\
-`Router# configure terminal`\
-`Router(config)# ip access-list standard *desired_name_of_access_list* `\
+`Router# configure terminal`
+* Create ACL: \
+`Router(config)# ip access-list standard *desired_name_of_access_list* `
+* Deny Target network:\
 `Router(config-std-nacl)# deny *network_address* *wildcard_mask*`\
 `Router(config-std-nacl)# permit any`\
-`Router(config-std-nacl)# exit`\
+`Router(config-std-nacl)# exit`
+* Assign ACL to desired interface\
 `Router(config)# interface *desired interface to control with ACL*`\
 `Router(config-if)# ip access-group *ACL_name* *in/out depending on traffic filtering direction*`
 * Check the config of your recently created ACL by exiting out to R# and issuing the following:\
 `Router# show ip access-list`
 
 ##  Configuring Extended Cisco ACL (blocking WAN IP from LAN hosts):
+* First we need to get to global configuration\
 `Router> enable`\
 `Router# configure terminal`\
+* Create ACL:\
 `Router(config)# ip access-list extended *name of ACL*`\
+* Define source network and target ip address to block\
 `Router(config-ext-nacl)# deny ip *source network add.* *source wildcard mask* host *target IP of host*`\
+* Permit all other traffic\
 `Router(config-ext-nacl)# permit *insert tcp/udp/icmp/ip* any any`\
 `Router(config-ext-nacl)# exit`\
+* Assign ACL to desired interface:\
 `Router(config)# interface *insert outbound interface*`\
 `Router(config)# ip access-group *name of ACL* out`
 
