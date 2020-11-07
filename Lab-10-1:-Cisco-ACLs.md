@@ -15,7 +15,7 @@
 `Router# configure terminal`\
 `Router(config)# ip access-list extended *name of ACL*`\
 `Router(config-ext-nacl)# deny ip *source network add.* *source wildcard mask* host *target IP of host*`\
-`Router(config-ext-nacl)# permit any any`\
+`Router(config-ext-nacl)# permit *insert tcp/udp/icmp/ip* any any`\
 `Router(config-ext-nacl)# exit`\
 `Router(config)# interface *insert outbound interface*`\
 `Router(config)# ip access-group *name of ACL* out`
